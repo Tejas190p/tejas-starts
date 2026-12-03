@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8fc" />
+  <title>LabLens AI — Your lab partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>.global-search{margin-left:auto;margin-right:24px;width:min(270px,30vw);height:34px;border:1px solid var(--line);border-radius:10px;background:#fff;display:flex;align-items:center;gap:7px;padding:0 10px;color:#a7aab7}.global-search span{font-size:19px;line-height:0}.global-search input{border:0;outline:0;background:transparent;width:100%;font:inherit;font-size:10px;color:var(--ink)}.global-search input::placeholder{color:#a6a9b6}@media(max-width:760px){.global-search{display:none}}</style>
+  <style>
+    body.dark .sidebar,body.dark .topbar{background:#1d222e}body.dark .profile-card{background:#262c39;border-color:#303747}body.dark .continue-card,body.dark .experiment-card,body.dark .quick-card,body.dark .modal,body.dark .global-search{background:#202532;border-color:#303646}body.dark .hero-section{background:#28253e}body.dark .year-tab,body.dark .subject-filter{background:transparent}body.dark .subject-filter{border-color:#3a4052}body.dark .quick-tool,body.dark .card-footer{border-color:#303646}body.dark .step-preview{background:#2a3040}body.dark .modal-stats{border-color:#303646}body.dark .hero-copy p,body.dark .experiment-body p,body.dark .mini-meta span{color:#b0b4c0}
+    .library-symbol{position:absolute;inset:0;display:grid;place-items:center;font-family:'Manrope',sans-serif;font-size:42px;color:rgba(46,61,86,.62)}.auth-tabs{display:flex;gap:8px;margin-top:18px;border-bottom:1px solid var(--line)}.auth-tab{background:transparent;color:#9b9eaa;font-size:10px;font-weight:700;padding:10px 4px;position:relative}.auth-tab.active{color:#6b5ad3}.auth-tab.active:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#806fe4}.auth-modal{max-width:500px}.modal-actions{flex-wrap:wrap}.modal-actions .secondary-btn{margin-top:17px}
+  </style>
+  <style>
+    /* Simple, student-first presentation layer */
+    body{font-size:15px}.sidebar{width:232px;padding:24px 14px 18px}.brand{margin-bottom:22px}.profile-card{padding:12px;margin-bottom:22px}.profile-card strong{font-size:12px}.profile-card span{font-size:10px}.nav-item{height:44px;font-size:13px;gap:12px}.nav-label{font-size:10px}.topbar{height:70px;padding:0 4%}.breadcrumb{font-size:12px}.breadcrumb strong{font-size:12px}.global-search{height:38px;border-radius:12px;width:min(310px,32vw);margin-right:18px}.global-search input{font-size:11px}.page{padding:30px 4% 60px}.hero-section{min-height:190px;height:auto;padding:34px 38px;margin-bottom:20px}.hero-copy h1{font-size:31px}.hero-copy p{font-size:13px}.eyebrow{font-size:11px}.section-heading{margin-top:30px}.section-heading h2{font-size:22px}.text-btn{font-size:12px}.continue-card{padding:22px}.continue-card h3{font-size:18px}.featured-card p,.mini-meta span,.mini-meta strong{font-size:11px}.primary-btn,.secondary-btn{font-size:11px;padding:12px 15px}.ghost-btn{font-size:11px}.year-tab{font-size:12px}.subject-filter{font-size:11px;padding:8px 12px}.experiment-body h3{font-size:15px}.experiment-body p{font-size:11px}.card-footer{font-size:10px}.quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 28px}.quick-action{display:flex;align-items:center;gap:10px;text-align:left;min-height:76px;padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--surface);transition:.2s}.quick-action:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.quick-action-icon{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;font-weight:800;flex-shrink:0}.quick-action strong{display:block;font-family:'Manrope',sans-serif;font-size:11px}.quick-action small{display:block;color:var(--muted);font-size:9px;line-height:1.3;margin-top:4px}.quick-action b{margin-left:auto;color:#9b9eac;font-size:16px}.teal-action .quick-action-icon{background:#dff7f2;color:#0c9c8d}.purple-action .quick-action-icon{background:#eeeafd;color:#7865df}.blue-action .quick-action-icon{background:#e8f3ff;color:#4b8ac1}.orange-action .quick-action-icon{background:#fff1df;color:#d18b2f}.view-shell{padding:30px}.view-header h1{font-size:29px}.view-header p{font-size:12px}.panel p{font-size:11px}.field input,.field select,.field textarea{font-size:12px;padding:11px 12px}.field label{font-size:10px}.message{font-size:11px}.calc-option{font-size:11px}.quick-card h3{font-size:18px}.bottom-grid{margin-top:32px}@media(max-width:1100px){.quick-actions{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.sidebar{width:245px}.topbar{padding:0 16px}.page{padding:22px 16px 46px}.hero-section{padding:27px 23px;margin-bottom:15px}.hero-copy h1{font-size:27px}.hero-copy p{font-size:12px}.quick-actions{display:flex;overflow:auto;gap:9px;margin:0 -2px 24px;padding:2px}.quick-action{min-width:190px}.section-heading{margin-top:25px}.section-heading h2{font-size:19px}.view-shell{padding:20px}.view-header h1{font-size:24px}}@media(max-width:510px){.quick-action{min-width:178px}.hero-section{min-height:220px}.continue-card{padding:18px}.top-actions{gap:3px}.top-avatar{margin-left:2px}}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span></span><span></span><span></span></div>
+        <div><strong>LabLens</strong><small>Your lab partner</small></div>
+      </div>
+      <div class="profile-card">
+        <div class="avatar">AK</div>
+        <div><strong>Arjun Kumar</strong><span>Computer Engineering · Year 2</span></div>
+        <button class="icon-btn small" aria-label="Open profile">⌄</button>
+      </div>
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <p class="nav-label">Workspace</p>
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span> Home <span class="nav-count">⌘</span></button>
+        <button class="nav-item" data-view="library"><span class="nav-icon">▤</span> Experiments</button>
+        <button class="nav-item" data-view="workspace"><span class="nav-icon">◉</span> My work <span class="dot"></span></button>
+        <button class="nav-item" data-view="calculators"><span class="nav-icon">▦</span> Calculators</button>
+        <button class="nav-item" data-view="concepts"><span class="nav-icon">◇</span> Concepts</button>
+        <p class="nav-label second">Personal</p>
+        <button class="nav-item" data-view="bookmarks"><span class="nav-icon">☆</span> Saved</button>
+        <button class="nav-item" data-view="history"><span class="nav-icon">◷</span> History</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="streak-card"><div class="streak-icon">✦</div><div><strong>4 day streak</strong><span>Keep exploring labs</span></div><span class="streak-arrow">→</span></div>
+        <button class="nav-item"><span class="nav-icon">?</span> Help & feedback</button>
+        <button class="nav-item"><span class="nav-icon">⚙</span> Settings</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu icon-btn" id="mobileMenu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
+        <label class="global-search"><span>⌕</span><input id="globalSearch" type="search" placeholder="Find an experiment…" /></label>
+        <div class="top-actions">
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☼</button>
+          <button class="icon-btn notification" aria-label="Notifications">♧<i></i></button>
+          <div class="top-avatar">AK</div>
+        </div>
+      </header>
+
+      <div class="page" id="pageContent">
+        <section class="hero-section">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse"></span> Your lab partner, always ready</div>
+            <h1>Good morning, Arjun <span>✦</span></h1>
+            <p>Pick up where you left off or explore something new. Your next breakthrough is a few steps away.</p>
+          </div>
+          <div class="hero-illustration" aria-hidden="true">
+            <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-flask"><div class="flask-neck"></div><div class="flask-body"><i></i><i></i><i></i></div></div>
+            <div class="hero-spark spark-a">✦</div><div class="hero-spark spark-b">·</div><div class="hero-spark spark-c">✧</div>
+          </div>
+        </section>
+
+        <section class="quick-actions" aria-label="Quick actions">
+          <button class="quick-action teal-action" data-view="library"><span class="quick-action-icon">▤</span><span><strong>Find an experiment</strong><small>Browse by year or subject</small></span><b>→</b></button>
+          <button class="quick-action purple-action" data-view="ai-lab"><span class="quick-action-icon">✦</span><span><strong>Ask LabLens</strong><small>Get a clear explanation</small></span><b>→</b></button>
+          <button class="quick-action blue-action" data-view="calculators"><span class="quick-action-icon">∑</span><span><strong>Do a calculation</strong><small>Use a guided formula</small></span><b>→</b></button>
+          <button class="quick-action orange-action" data-view="analyzer"><span class="quick-action-icon">↑</span><span><strong>Check my setup</strong><small>Upload an apparatus photo</small></span><b>→</b></button>
+        </section>
+
+        <section class="section-heading"><div><p class="kicker">Continue learning</p><h2>Back at the bench</h2></div><button class="text-btn" data-view="workspace">View workbench <span>→</span></button></section>
+        <section class="continue-grid">
+          <article class="continue-card featured-card" data-experiment="Ohm's Law">
+            <div class="card-top"><span class="subject-pill teal">Electrical Engineering</span><span class="more">•••</span></div>
+            <div class="featured-content"><div><h3>Verify Ohm's Law</h3><p>Build the circuit, measure the relationship, and see the science come alive.</p><div class="progress-label"><span>68% complete</span><span>3 of 5 steps</span></div><div class="progress"><i style="width:68%"></i></div><button class="primary-btn continue-btn">Continue experiment <span>→</span></button></div><div class="circuit-art"><div class="circuit-line"></div><div class="circuit-node n1"></div><div class="circuit-node n2"></div><div class="circuit-resistor">Ω</div><div class="circuit-bolt">+</div></div></div>
+          </article>
+          <article class="continue-card mini-card" data-experiment="Pendulum">
+            <div class="card-top"><span class="subject-pill purple">Engineering Physics</span><span class="card-time">◷ 12 min left</span></div>
+            <h3>Study the time period of a simple pendulum</h3><div class="mini-meta"><span class="mini-icon pendulum-icon">◒</span><div><strong>Step 2 of 4</strong><span>Collecting observations</span></div></div><div class="progress"><i style="width:42%; background:#9b86f5"></i></div><button class="ghost-btn continue-btn">Resume <span>→</span></button>
+          </article>
+        </section>
+
+        <section class="section-heading discover-heading"><div><p class="kicker">Discover your curriculum</p><h2>Find your next experiment</h2></div><button class="text-btn" data-view="library">See all experiments <span>→</span></button></section>
+        <div class="year-tabs" role="tablist"><button class="year-tab active" data-year="All years">All years</button><button class="year-tab" data-year="Year 1">Year 1</button><button class="year-tab" data-year="Year 2">Year 2</button><button class="year-tab" data-year="Year 3">Year 3</button><button class="year-tab" data-year="Year 4">Year 4</button></div>
+        <div class="subject-row"><button class="subject-filter active" data-subject="All">All subjects</button><button class="subject-filter" data-subject="Physics">Physics</button><button class="subject-filter" data-subject="Electrical">Electrical</button><button class="subject-filter" data-subject="Chemistry">Chemistry</button><button class="subject-filter" data-subject="Programming">Programming</button><button class="subject-filter" data-subject="Mechanical">Mechanical</button></div>
+
+        <section class="experiment-grid" id="experimentGrid">
+          <article class="experiment-card" data-year="Year 1" data-subject="Physics" data-title="Young's Modulus"><div class="experiment-visual visual-coral"><span class="visual-label">PHYSICS</span><div class="weight-stack"><i></i><i></i><i></i></div><div class="wire"></div></div><div class="experiment-body"><div class="card-top"><span class="subject-pill coral">Engineering Physics</span><span class="save-btn">♡</span></div><h3>Determine Young's Modulus</h3><p>Measure elasticity with the Searle's apparatus.</p><div class="card-footer"><span>Year 1</span><span>◷ 35 min</span><button class="round-arrow open-experiment">↗</button></div></div></article>
+          <article class="experiment-card" data-year="Year 2" data-subject="Electrical" data-title="Ohm's Law"><div class="experiment-visual visual-teal"><span class="visual-label">CIRCUIT LAB</span><div class="battery"></div><div class="bulb">✦</div><div class="wire wire-a"></div><div class="wire wire-b"></div></div><div class="experiment-body"><div class="card-top"><span class="subject-pill teal">Electrical Engineering</span><span class="save-btn saved">♥</span></div><h3>Verify Ohm's Law</h3><p>Explore the relationship between current and voltage.</p><div class="card-footer"><span>Year 2</span><span>◷ 25 min</span><button class="round-arrow open-experiment">↗</button></div></div></article>
+          <article class="experiment-card" data-year="Year 1" data-subject="Chemistry" data-title="Acid Base Titration"><div class="experiment-visual visual-yellow"><span class="visual-label">CHEMISTRY</span><div class="burette"></div><div class="drop"></div><div class="beaker"></div></div><div class="experiment-body"><div class="card-top"><span class="subject-pill yellow">Engineering Chemistry</span><span class="save-btn">♡</span></div><h3>Acid-base titration</h3><p>Find the concentration of an unknown solution.</p><div class="card-footer"><span>Year 1</span><span>◷ 40 min</span><button class="round-arrow open-experiment">↗</button></div></div></article>
+          <article class="experiment-card" data-year="Year 3" data-subject="Programming" data-title="Data Structures"><div class="experiment-visual visual-purple"><span class="visual-label">COMPUTING</span><div class="code-window"><span>λ</span><b>01</b><b>10</b><i></i></div></div><div class="experiment-body"><div class="card-top"><span class="subject-pill purple">Programming</span><span class="save-btn">♡</span></div><h3>Visualize data structures</h3><p>Compare how stacks, queues, and trees behave.</p><div class="card-footer"><span>Year 3</span><span>◷ 50 min</span><button class="round-arrow open-experiment">↗</button></div></div></article>
+          <article class="experiment-card" data-year="Year 2" data-subject="Mechanical" data-title="Bernoulli's Theorem"><div class="experiment-visual visual-blue"><span class="visual-label">MECHANICS</span><div class="pipe"><i></i><i></i><i></i></div><div class="flow-arrows">→ →</div></div><div class="experiment-body"><div class="card-top"><span class="subject-pill blue">Fluid Mechanics</span><span class="save-btn">♡</span></div><h3>Verify Bernoulli's theorem</h3><p>Observe energy conservation in flowing fluids.</p><div class="card-footer"><span>Year 2</span><span>◷ 45 min</span><button class="round-arrow open-experiment">↗</button></div></div></article>
+          <article class="experiment-card" data-year="Year 4" data-subject="Programming" data-title="Machine Learning"><div class="experiment-visual visual-pink"><span class="visual-label">AI STUDIO</span><div class="nodes"><i></i><i></i><i></i><i></i><i></i></div><div class="node-lines"></div></div><div class="experiment-body"><div class="card-top"><span class="subject-pill pink">Machine Learning</span><span class="save-btn">♡</span></div><h3>Build a linear regression model</h3><p>Predict outcomes and understand model error.</p><div class="card-footer"><span>Year 4</span><span>◷ 60 min</span><button class="round-arrow open-experiment">↗</button></div></div></article>
+        </section>
+
+        <section class="bottom-grid"><div class="ai-callout"><div class="callout-icon">✦</div><div><p class="kicker">LabLens intelligence</p><h2>Have a question? Ask your lab partner.</h2><p>Upload a setup photo, describe what you observed, or ask why something happened. LabLens is here to make the confusing parts clear.</p><button class="primary-btn" id="askAiBtn">Ask LabLens <span>→</span></button></div><div class="ai-orbit"><span>?</span><span>∑</span><span>⚗</span></div></div><div class="quick-card"><p class="kicker">Quick tools</p><h3>Ready when you are</h3><button class="quick-tool" data-view="calculators"><span class="tool-symbol green">∑</span><span><strong>Smart calculator</strong><small>Formulas, units & uncertainty</small></span><b>→</b></button><button class="quick-tool" id="uploadBtn"><span class="tool-symbol orange">↑</span><span><strong>Analyze a setup</strong><small>Get feedback on your apparatus</small></span><b>→</b></button></div></section>
+      </div>
+      <div class="page app-view hidden" id="appView" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="modal-hero"><span class="subject-pill teal" id="modalPill">Electrical Engineering</span><span class="modal-status">● Beginner friendly</span><div class="modal-illustration" id="modalIllustration">Ω</div></div>
+      <div class="modal-content"><p class="kicker">Guided experiment · <span id="modalTime">25 min</span></p><h2 id="modalTitle">Verify Ohm's Law</h2><p id="modalDescription">Build the circuit, measure the relationship, and understand the science behind the numbers.</p><div class="modal-stats"><span><b>5</b> guided steps</span><span><b>3</b> checks built in</span><span><b>1</b> smart calculator</span></div><div class="step-preview"><div class="step-number">1</div><div><strong>Before you begin</strong><p>Gather a DC power supply, resistor, ammeter, voltmeter, and connecting wires.</p></div><span>→</span></div><div class="modal-actions"><button class="primary-btn" id="startExperiment">Start guided experiment <span>→</span></button><button class="secondary-btn" id="viewExperimentDetails">View details</button><button class="ghost-btn" id="saveExperiment">♡ Save for later</button></div></div>
+    </section>
+  </div>
+  <div class="toast" id="toast"><span>✦</span><span id="toastText">Saved to your workbench</span></div>
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
